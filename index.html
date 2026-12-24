@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Van Linh AuTo" />
+  <meta name="theme-color" id="metaThemeColor" content="#0d1c37" />
+  <title>Van Linh AuTo — iOS Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-liquid">
+  <!-- Full-Screen Cinematic Launch Intro (Watermark-Free) -->
+  <div id="appSplashIntro" class="app-splash" aria-hidden="true">
+    <img src="./splash.jpg" alt="Van Linh AuTo" class="app-splash-img" />
+    <div class="app-splash-sheen"></div>
+    <div class="app-splash-loader">
+      <div class="app-splash-bar"><div class="app-splash-bar-fill"></div></div>
+    </div>
+  </div>
+  <div id="liquidRainLayer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand" title="Van Linh AuTo">
+      <div class="brand-emblem">
+        <img src="./icons/logo.png" alt="Van Linh AuTo" class="brand-logo-img" />
+      </div>
+    </div>
+    <div class="row" style="gap:6px; flex-wrap:nowrap;">
+      <button type="button" class="key-pill" id="btnToggleTheme" title="Đổi Trắng / Đen Kính Lỏng">☀️</button>
+      <button type="button" class="key-pill" id="btnOpenAuth">👤 Tài khoản</button>
+      <button type="button" class="key-pill" id="btnOpenKey">🔑 Key</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hướng dẫn cài icon ra màn hình chính iPhone (chỉ hiện trên Safari iOS khi chưa cài PWA) -->
+    <section id="iosInstallBanner" class="card ios-banner" style="display:none; padding:10px 12px;">
+      <div class="row" style="justify-content:space-between; flex-wrap:nowrap; align-items:flex-start;">
+        <div class="grow" style="font-size:12.5px;">
+          <strong>📲 Cài app lên màn hình chính iPhone:</strong><br />
+          Chạm nút <strong>Chia sẻ (⬆️)</strong> ở thanh dưới Safari → chọn <strong>"Thêm vào MH chính"</strong> để dùng full màn hình như app thật!
+        </div>
+        <button type="button" class="btn btn-sm" id="btnDismissIosBanner" style="padding:4px 8px;">✕</button>
+      </div>
+    </section>
+
+    <!-- Trạng thái tài khoản / Free / VIP -->
+    <section id="authBanner" class="card" style="display:none; padding:10px 12px; border-color:var(--primary);">
+      <div class="row" style="justify-content:space-between; flex-wrap:nowrap;">
+        <div id="authBannerText" class="grow" style="font-size:12.5px;"></div>
+        <button type="button" class="btn btn-sm btn-accent" id="btnBannerAction" style="flex-shrink:0;">Mở</button>
+      </div>
+    </section>
+
+    <!-- 1. CHỌN VIDEO & KHUNG LÀM MỜ -->
+    <section class="card">
+      <div class="card-head">
+        <span>1. Chọn Video &amp; Vùng Làm Mờ</span>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-sm btn-accent" id="btnOpenDownload">🔗 Từ Link</button>
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+            🎬 Chọn Video
+            <input type="file" id="inpVideoFile" accept="video/*,.mp4,.mov,.m4v" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Cảnh báo thời lượng & RAM cho iPhone -->
+      <div id="videoDurationNotice" class="card warn-banner" style="display:none; padding:8px 10px; margin-bottom:9px; font-size:12px;"></div>
+
+      <div class="stage" id="stage">
+        <div class="stage-inner" id="stageInner" style="display:none;">
+          <canvas id="previewCanvas"></canvas>
+          <div class="blur-rect" id="blurRect">
+            <div class="blur-tag">Vùng làm mờ</div>
+            <div class="blur-handle" id="blurHandle"></div>
+          </div>
+        </div>
+        <div id="stageEmpty" style="text-align:center; padding:34px 16px; color:var(--muted);">
+          <div style="font-size:34px; margin-bottom:6px;">📱🎬</div>
+          Chạm <strong>🎬 Chọn Video</strong> từ Ảnh iPhone hoặc <strong>🔗 Từ Link</strong><br />
+          <small style="opacity:0.85;">Tối ưu nhất cho video ngắn ≤ 3 phút (TikTok / Reels / Shorts)</small>
+        </div>
+      </div>
+
+      <video id="sourceVideo" playsinline webkit-playsinline muted preload="auto" style="display:none;"></video>
+
+      <div id="videoLoadedControls" style="display:none; margin-top:10px;">
+        <div class="row" style="margin-bottom:8px;">
+          <span style="font-size:12px; color:var(--muted);">Tua xem:</span>
+          <input type="range" id="rngFrameTime" min="0" max="60" step="0.2" value="1" class="grow" />
+          <span id="lblFrameTime" style="font-size:12px; font-weight:700; min-width:40px; text-align:right;">1.0s</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:6px;">
+          <label class="toggle-row" style="background:var(--surface-2); padding:7px 9px; border-radius:11px; border:1px solid var(--border);">
+            <span style="font-size:12px;"><strong>Làm mờ chữ gốc</strong></span>
+            <input type="checkbox" id="chkBlur" checked />
+          </label>
+          <label class="toggle-row" style="background:var(--surface-2); padding:7px 9px; border-radius:11px; border:1px solid var(--border);">
+            <span style="font-size:12px;"><strong>🪞 Lật ngang</strong></span>
+            <input type="checkbox" id="chkMirror" />
+          </label>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:6px;">
+          <label class="toggle-row" style="background:var(--surface-2); padding:7px 9px; border-radius:11px; border:1px solid var(--border);">
+            <span style="font-size:12px;"><strong>📱 Khung 9:16 mờ</strong></span>
+            <input type="checkbox" id="chkCanvas916" />
+          </label>
+          <div style="background:var(--surface-2); padding:5px 9px; border-radius:11px; border:1px solid var(--border);">
+            <label class="lbl" style="margin:0; font-size:11px;">🔍 Zoom: <strong id="lblZoom">1.00x</strong></label>
+            <input type="range" id="rngZoom" min="1.00" max="1.15" step="0.01" value="1.00" />
+          </div>
+        </div>
+
+        <div style="background:var(--surface-2); padding:7px 9px; border-radius:11px; border:1px solid var(--border); margin-bottom:6px;">
+          <label class="toggle-row" style="padding:0;">
+            <span style="font-size:12px;"><strong>🔥 Tiêu đề Móc Câu (Hook Title)</strong></span>
+            <input type="checkbox" id="chkHookTitle" />
+          </label>
+          <div id="hookOpts" style="display:none; margin-top:6px;">
+            <input type="text" id="inpHookText" placeholder="VD: Sự thật không ai ngờ tới ở giây cuối!" maxlength="90" style="margin-bottom:6px; font-size:12px;" />
+            <div class="grid-2">
+              <select id="selHookStyle" style="font-size:11.5px; padding:5px;">
+                <option value="yellow">🟨 Vàng đen</option>
+                <option value="red">🟥 Đỏ trắng</option>
+                <option value="white">⬜ Trắng đen</option>
+                <option value="glass">⬛ Kính tối</option>
+              </select>
+              <select id="selHookPos" style="font-size:11.5px; padding:5px;">
+                <option value="top">⬆️ Trên đầu</option>
+                <option value="bottom">⬇️ Phía dưới</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="blurOpts">
+          <div class="grid-2" style="margin-bottom:6px;">
+            <div>
+              <label class="lbl">Kiểu che mờ</label>
+              <select id="selBlurMode">
+                <option value="blur">Làm mờ mịn tự nhiên</option>
+                <option value="blur_dark">Mờ mịn + Phủ tối nhẹ</option>
+                <option value="solid">Nền đen mịn bo mềm</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Độ mờ: <strong id="lblBlurStr">16</strong></label>
+              <input type="range" id="rngBlurStr" min="4" max="30" step="1" value="16" />
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <span style="font-size:11.5px; color:var(--muted);">Kéo khung vàng phủ lên chữ gốc</span>
+            <button type="button" class="btn btn-sm" id="btnAlignSubBlur">🎯 Căn chữ khớp khung mờ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THIẾT LẬP 3 TAB + PRESET KÊNH -->
+    <section class="card">
+      <div class="row" style="gap:6px; margin-bottom:9px; padding:6px 8px; border-radius:11px; background:rgba(99,102,241,0.08); border:1px solid var(--border);">
+        <span style="font-size:11.5px; font-weight:700; white-space:nowrap;">📌 Preset:</span>
+        <select id="selChannelPreset" class="grow" style="padding:5px 8px; font-size:12px;">
+          <option value="">-- Mặc định --</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-primary" id="btnSavePreset" style="padding:5px 9px;">+ Lưu</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btnDelPreset" style="padding:5px 8px; display:none;">🗑️</button>
+      </div>
+      <div class="main-tabs" id="mainTabs">
+        <button type="button" class="main-tab active" data-pane="paneTranslate">💬 Dịch &amp; Giọng</button>
+        <button type="button" class="main-tab" data-pane="paneSub">📝 Phụ đề</button>
+        <button type="button" class="main-tab" data-pane="paneAudio">🎵 Nhạc &amp; Xuất</button>
+      </div>
+
+      <!-- TAB 1: DỊCH & GIỌNG -->
+      <div class="main-pane active" id="paneTranslate">
+        <label class="lbl">Ngôn ngữ gốc của video (Trung · Anh · Nhật):</label>
+        <div class="chip-group" id="sourceLangGroup" style="margin-bottom:10px;">
+          <button type="button" class="chip-btn active" data-lang="auto">🌐 Tự động</button>
+          <button type="button" class="chip-btn" data-lang="zh">🇨🇳 Tiếng Trung</button>
+          <button type="button" class="chip-btn" data-lang="en">🇺🇸 Tiếng Anh</button>
+          <button type="button" class="chip-btn" data-lang="ja">🇯🇵 Tiếng Nhật</button>
+        </div>
+
+        <label class="lbl">Phong cách dịch tiếng Việt (chọn 1 hoặc gộp 2):</label>
+        <div class="chip-group" id="styleGroup" style="margin-bottom:10px;">
+          <button type="button" class="chip-btn active" data-style="modern">💬 Tự nhiên</button>
+          <button type="button" class="chip-btn" data-style="gau">🐻 Gấu Hài Hước</button>
+          <button type="button" class="chip-btn" data-style="review">🎬 Review Phim</button>
+          <button type="button" class="chip-btn" data-style="sales">🛒 Bán hàng</button>
+          <button type="button" class="chip-btn" data-style="knowledge">🎓 Kiến thức</button>
+          <button type="button" class="chip-btn" data-style="ancient">🏯 Cổ trang</button>
+          <button type="button" class="chip-btn" data-style="xianxia">⚔️ Tiên hiệp</button>
+          <button type="button" class="chip-btn" data-style="ceo">💼 Tổng tài</button>
+        </div>
+
+        <details style="margin-bottom:8px;">
+          <summary style="cursor:pointer; font-size:12px; font-weight:700; color:var(--accent);">📖 Từ điển cố định của kênh</summary>
+          <textarea id="txtGlossary" rows="2" placeholder="VD: 小明 = Tiểu Minh" style="margin-top:6px; font-size:12px;"></textarea>
+        </details>
+
+        <label class="toggle-row" style="padding:2px 0 8px;">
+          <span style="font-size:12.5px;">🎯 Đọc thêm chữ trên hình (Gemini Vision)</span>
+          <input type="checkbox" id="chkPreferVision" />
+        </label>
+
+        <div class="soft-group">
+          <label class="toggle-row" style="padding:2px 0;">
+            <span><strong>🔊 Lồng tiếng Việt tự động</strong> <small style="color:var(--muted);">(Miễn phí)</small></span>
+            <input type="checkbox" id="chkDub" checked />
+          </label>
+          <div id="dubOpts" style="margin-top:8px;">
+            <input type="hidden" id="selDubVoice" value="vi-VN-HoaiMyNeural" />
+            <div class="row" style="flex-wrap:nowrap; margin-bottom:8px;">
+              <button type="button" class="btn grow" id="btnPickVoice" style="justify-content:space-between; text-align:left; font-size:12.5px;">
+                <span id="lblSelectedVoice" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">⭐ Hoài My (Edge-TTS — Mặc định)</span>
+                <span style="color:var(--accent); flex-shrink:0;">Đổi ▾</span>
+              </button>
+              <button type="button" class="btn btn-accent" id="btnQuickPlayVoice" style="flex-shrink:0;">▶️ Nghe</button>
+            </div>
+
+            <label class="lbl">Tốc độ đọc: <strong id="lblDubSpeed">1.10x</strong></label>
+            <input type="range" id="rngDubSpeed" min="0.80" max="1.45" step="0.02" value="1.10" />
+            <audio id="previewTtsAudio" playsinline style="display:none;"></audio>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PHỤ ĐỀ -->
+      <div class="main-pane" id="paneSub">
+        <label class="toggle-row" style="padding-top:0; margin-bottom:6px;">
+          <span><strong>📝 Hiện phụ đề tiếng Việt lên video</strong></span>
+          <input type="checkbox" id="chkSubEnabled" checked />
+        </label>
+
+        <div id="subOpts">
+          <label class="lbl">Màu chữ phụ đề:</label>
+          <div class="swatches" id="colorSwatches" style="margin-bottom:10px;">
+            <button type="button" class="swatch active" data-color="#ffffff" style="background:#ffffff;"></button>
+            <button type="button" class="swatch" data-color="#ffe600" style="background:#ffe600;"></button>
+            <button type="button" class="swatch" data-color="#4ade80" style="background:#4ade80;"></button>
+            <button type="button" class="swatch" data-color="#fb923c" style="background:#fb923c;"></button>
+            <button type="button" class="swatch" data-color="#f472b6" style="background:#f472b6;"></button>
+            <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8;"></button>
+            <input type="color" id="clrCustom" class="swatch-picker" value="#ffffff" />
+          </div>
+
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div>
+              <label class="lbl">Font chữ</label>
+              <select id="selFont">
+                <option value="Be Vietnam Pro ExtraBold">Be Vietnam</option>
+                <option value="Bangers">Bangers</option>
+                <option value="Anton SC">Anton SC</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Cỡ chữ: <strong id="lblSize">32</strong></label>
+              <input type="range" id="rngSize" min="20" max="58" step="1" value="32" />
+            </div>
+            <div>
+              <label class="lbl">Độ cao: <strong id="lblMarginV">16%</strong></label>
+              <input type="range" id="rngMarginV" min="3" max="48" step="1" value="16" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:6px;">
+            <div>
+              <label class="lbl">Số dòng gọn</label>
+              <select id="selMaxLines">
+                <option value="1">1 dòng siêu gọn</option>
+                <option value="2" selected>2 dòng gọn</option>
+                <option value="3">3 dòng</option>
+              </select>
+            </div>
+            <div style="padding-top:18px;">
+              <label class="toggle-row" style="padding:6px 8px; background:var(--surface-2); border-radius:10px; border:1px solid var(--border);">
+                <span style="font-size:12px;">✨ Tự chia gọn</span>
+                <input type="checkbox" id="chkAutoCompact" checked />
+              </label>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span style="font-size:12.5px;">Bật nền đen mờ bo mềm sau chữ</span>
+            <input type="checkbox" id="chkSubBg" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: NHẠC NỀN, WATERMARK & CHẤT LƯỢNG IPHONE -->
+      <div class="main-pane" id="paneAudio">
+        <div class="soft-group">
+          <label class="lbl">Âm lượng giọng gốc video: <strong id="lblOrigVol">0% (Tắt)</strong></label>
+          <input type="range" id="rngOrigVol" min="0" max="100" step="2" value="0" />
+        </div>
+
+        <div class="soft-group">
+          <label class="lbl">🎵 16 Nhạc nền YouTube không bản quyền (tự hạ nhỏ khi đọc):</label>
+          <div class="row" style="flex-wrap:nowrap; margin-bottom:6px;">
+            <select id="selBgm" class="grow">
+              <option value="none">🔇 Không chèn nhạc nền</option>
+              <optgroup label="🎬 Nhạc YouTube Không Bản Quyền">
+                <option value="./bgm/bgm_yt_drive.m4a">🚗 Lái Xe / Road Trip — Drive</option>
+                <option value="./bgm/bgm_yt_sneaky.m4a">😂 Cà Khịa / Meme — Sneaky Snitch</option>
+                <option value="./bgm/bgm_yt_monkeys.m4a">🐒 Hài Hước / Troll — Monkeys</option>
+                <option value="./bgm/bgm_yt_vlog.m4a">🌴 Vlog Du Lịch — New Light</option>
+                <option value="./bgm/bgm_yt_lofi.m4a">🎧 Lo-Fi Chill — Chill Days</option>
+                <option value="./bgm/bgm_yt_review.m4a">🕵️ Review Phim / Phá Án — Hitman</option>
+                <option value="./bgm/bgm_yt_action.m4a">🔥 Hành Động — Epic Action</option>
+                <option value="./bgm/bgm_yt_mystery.m4a">👻 Bí Ẩn / Kinh Dị — Mystery</option>
+                <option value="./bgm/bgm_yt_piano.m4a">🎹 Piano Kể Chuyện — In Memory</option>
+                <option value="./bgm/bgm_yt_acoustic.m4a">🎸 Guitar Đời Thường — Acoustic</option>
+                <option value="./bgm/bgm_yt_edm.m4a">⚡ EDM Sôi Động — Venture</option>
+              </optgroup>
+              <optgroup label="🎵 Nhạc Nền Cơ Bản">
+                <option value="./bgm/bgm_happy.m4a">😄 Vui Nhộn / Hài Hước</option>
+                <option value="./bgm/bgm_sad.m4a">😢 Buồn / Sâu Lắng</option>
+                <option value="./bgm/bgm_chill.m4a">🌿 Nhẹ Nhàng / Chill</option>
+                <option value="./bgm/bgm_epic.m4a">🎬 Kịch Tính / Review</option>
+                <option value="./bgm/bgm_ancient.m4a">🏯 Cổ Trang / Kiếm Hiệp</option>
+              </optgroup>
+              <optgroup label="📂 Tự Chọn Trong Máy">
+                <option value="custom">📂 Chọn file nhạc từ iPhone...</option>
+              </optgroup>
+            </select>
+            <button type="button" class="btn btn-accent" id="btnPlayBgm" style="flex-shrink:0;">▶️ Nghe</button>
+          </div>
+
+          <div id="customBgmRow" style="display:none; margin-bottom:6px;">
+            <label class="btn btn-sm btn-block" style="cursor:pointer; border-style:dashed;">
+              <span id="lblCustomBgm">📂 Chọn file nhạc (.mp3 / .m4a / .wav)</span>
+              <input type="file" id="inpCustomBgm" accept="audio/*" style="display:none;" />
+            </label>
+          </div>
+
+          <div id="bgmVolRow" style="display:none;">
+            <label class="lbl">Âm lượng nhạc nền: <strong id="lblBgmVol">15%</strong></label>
+            <input type="range" id="rngBgmVol" min="2" max="55" step="1" value="15" />
+          </div>
+          <audio id="previewBgmAudio" loop playsinline style="display:none;"></audio>
+        </div>
+
+        <div class="soft-group">
+          <label class="toggle-row" style="padding:2px 0;">
+            <span><strong>🏷️ @Tên Kênh chống Reup</strong> <small style="color:var(--muted);">(chạy quanh video)</small></span>
+            <input type="checkbox" id="chkWatermark" />
+          </label>
+          <div id="wmOpts" style="display:none; margin-top:6px;">
+            <input type="text" id="inpWatermarkText" placeholder="VD: @vanlinhh29" maxlength="40" style="margin-bottom:8px;" />
+            <div class="grid-2">
+              <div>
+                <label class="lbl">Kích cỡ: <strong id="lblWmSize">24</strong></label>
+                <input type="range" id="rngWmSize" min="14" max="50" step="1" value="24" />
+              </div>
+              <div>
+                <label class="lbl">Độ mờ: <strong id="lblWmOpacity">42%</strong></label>
+                <input type="range" id="rngWmOpacity" min="15" max="85" step="1" value="42" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="soft-group" style="margin-bottom:0;">
+          <div class="grid-2">
+            <div>
+              <label class="lbl">📱 Độ phân giải (Tối ưu RAM iPhone)</label>
+              <select id="selQuality">
+                <option value="auto" selected>720p Chuẩn (An toàn RAM)</option>
+                <option value="540p">540p Siêu nhẹ &amp; Nhanh</option>
+                <option value="1080p">1080p Sắc nét (iPhone Pro)</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">⚙️ Bộ xuất MP4</label>
+              <select id="selExportEngine">
+                <option value="auto" selected>Tự động (WebCodecs → Safari)</option>
+                <option value="safari_mp4">Safari MP4 trực tiếp</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="quickSummaryBar" class="quick-summary"></div>
+
+    <button type="button" class="btn-go" id="btnGo">🚀 DỊCH &amp; XUẤT VIDEO MP4 NGAY</button>
+
+    <!-- Tiến trình -->
+    <section id="progressCard" class="card" style="display:none; margin-top:11px; border-color:var(--primary);">
+      <div class="row" style="justify-content:space-between;">
+        <strong id="progressMsg" style="font-size:13px;">Đang khởi tạo...</strong>
+        <button type="button" class="btn btn-sm btn-danger" id="btnCancel">⏹️ Dừng</button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="wakeLockHint" style="font-size:11.5px; color:var(--muted); margin-top:7px;">
+        💡 Đang bật chống tắt màn hình (Wake Lock). Vui lòng <strong>giữ mở trang Safari</strong> cho đến khi xuất xong!
+      </div>
+    </section>
+
+    <!-- Báo lỗi rõ ràng -->
+    <section id="errorCard" class="card" style="display:none; margin-top:11px; border-color:var(--danger); background:rgba(239,68,68,0.1);">
+      <div class="card-head" style="color:var(--danger);">
+        <span>⚠️ Có lỗi xảy ra</span>
+        <button type="button" class="btn btn-sm" id="btnCloseError">Đóng</button>
+      </div>
+      <div id="errorText" style="font-size:13px; word-break:break-word; margin-bottom:8px;"></div>
+    </section>
+
+    <!-- Kết quả Video -->
+    <section id="resultCard" class="card" style="display:none; margin-top:11px; border-color:var(--success);">
+      <div class="card-head" style="color:var(--success);">
+        <span>✅ Xuất video MP4 thành công!</span>
+        <span id="resultMeta" style="font-size:11.5px; color:var(--muted);"></span>
+      </div>
+      <video id="resultVideo" controls playsinline webkit-playsinline style="width:100%; border-radius:12px; max-height:48vh; background:#000; display:block; margin-bottom:10px;"></video>
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-success" id="btnShareIos">📤 Lưu vào Ảnh iPhone</button>
+        <button type="button" class="btn btn-primary" id="btnDownloadMp4">⬇️ Tải file MP4</button>
+      </div>
+      <button type="button" class="btn btn-accent btn-block" id="btnQuickRedo" style="margin-bottom:8px;">
+        🔁 Xuất lại (đổi nhạc / giọng / sub — không cần dịch AI lại)
+      </button>
+      <button type="button" class="btn btn-sm btn-block" id="btnGenViralMeta" style="margin-bottom:10px; border-color:#a855f7;">
+        ✨ Tạo Tiêu đề Móc Câu + Mô tả + Hashtag Viral (AI)
+      </button>
+      <div id="viralMetaBox" class="soft-group" style="display:none; margin-bottom:10px; font-size:12px;"></div>
+
+      <details>
+        <summary style="cursor:pointer; font-weight:700; font-size:13px;">📝 Xem hoặc chỉnh sửa phụ đề SRT vừa dịch</summary>
+        <div class="row" style="margin-top:8px; justify-content:space-between;">
+          <span style="font-size:11.5px; color:var(--muted);">Sửa lời xong bấm nút bên dưới để xuất lại ngay:</span>
+          <button type="button" class="btn btn-sm btn-accent" id="btnTidySrt">✨ Chia gọn sub</button>
+        </div>
+        <textarea id="txtTranslatedSrt" rows="8" style="margin-top:6px; font-family:ui-monospace,monospace; font-size:12px;"></textarea>
+        <button type="button" class="btn btn-primary btn-block" id="btnReRenderSrt" style="margin-top:8px;">
+          🔄 Xuất lại với phụ đề đã sửa
+        </button>
+      </details>
+    </section>
+  </main>
+
+  <!-- MODAL: API KEY (LƯU CỤC BỘ TRÊN IPHONE) -->
+  <div class="modal-backdrop" id="keyModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span>🔑 Cấu hình API Key AI (Miễn phí)</span>
+        <button type="button" class="btn btn-sm" data-close="keyModal">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Key được lưu an toàn ngay trên trình duyệt iPhone của bạn. Nhập ít nhất 1 trong 2 key miễn phí bên dưới:
+      </p>
+      <div style="margin-bottom:10px;">
+        <label class="lbl">⚡ Groq API Key (Khuyên dùng — nghe chép &amp; dịch siêu tốc ~4 giây)</label>
+        <textarea id="inpGroqKey" rows="2" placeholder="gsk_... (có thể dán nhiều key mỗi dòng)"></textarea>
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener" style="font-size:11.5px; color:var(--primary);">→ Lấy Groq Key miễn phí tại console.groq.com</a>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="lbl">🤖 Gemini API Key (Dịch trực tiếp, Vision đọc chữ &amp; 10 giọng AI)</label>
+        <textarea id="inpGeminiKey" rows="2" placeholder="AIza... (có thể dán nhiều key mỗi dòng)"></textarea>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="font-size:11.5px; color:var(--primary);">→ Lấy Gemini Key miễn phí tại aistudio.google.com</a>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btnSaveKeys">💾 Lưu API Key</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TÀI KHOẢN & VIP -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span>👤 Tài khoản &amp; VIP</span>
+        <button type="button" class="btn btn-sm" data-close="authModal">✕</button>
+      </div>
+
+      <div id="authLoggedOutBox">
+        <div class="main-tabs" style="grid-template-columns:1fr 1fr;">
+          <button type="button" class="main-tab active" id="tabLoginMode">Đăng nhập</button>
+          <button type="button" class="main-tab" id="tabRegMode">Đăng ký mới</button>
+        </div>
+        <div id="loginFields">
+          <label class="lbl">Tên đăng nhập hoặc Email</label>
+          <input type="text" id="inpLoginId" placeholder="username hoặc email" style="margin-bottom:8px;" />
+          <label class="lbl">Mật khẩu</label>
+          <input type="password" id="inpLoginPass" placeholder="Nhập mật khẩu" style="margin-bottom:10px;" />
+          <button type="button" class="btn btn-primary btn-block" id="btnDoLogin">🔐 Đăng nhập</button>
+          <div id="loginErrBox" style="display:none; margin-top:8px; padding:8px; border-radius:10px; background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.4); color:#fecaca; font-size:12px;"></div>
+        </div>
+        <div id="regFields" style="display:none;">
+          <label class="lbl">Tên đăng nhập</label>
+          <input type="text" id="inpRegUser" placeholder="viết liền không dấu" style="margin-bottom:8px;" />
+          <label class="lbl">Email</label>
+          <input type="email" id="inpRegEmail" placeholder="email@example.com" style="margin-bottom:8px;" />
+          <label class="lbl">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input type="password" id="inpRegPass" placeholder="Nhập mật khẩu" style="margin-bottom:10px;" />
+          <button type="button" class="btn btn-primary btn-block" id="btnDoReg">✨ Tạo tài khoản miễn phí</button>
+        </div>
+      </div>
+
+      <div id="authLoggedInBox" style="display:none;">
+        <div class="soft-group" id="accountInfoCard" style="margin-bottom:10px;"></div>
+
+        <!-- Chỉ hiện cho Owner -->
+        <div id="ownerQuickBox" style="display:none; margin-bottom:10px;">
+          <button type="button" class="btn btn-accent btn-block" id="btnOpenOwnerAdmin" style="padding:12px; font-size:14px;">
+            👑 Mở Bảng Quản Trị Owner Admin
+          </button>
+        </div>
+
+        <!-- Chỉ hiện cho Khách hàng (Free / VIP) -->
+        <div id="customerVipBoxes">
+          <div class="soft-group">
+            <label class="lbl">🎟️ Nhập mã kích hoạt VIP:</label>
+            <div class="row" style="flex-wrap:nowrap;">
+              <input type="text" id="inpVipCode" placeholder="VD: VL-XXXX-XXXX" class="grow" />
+              <button type="button" class="btn btn-accent" id="btnRedeemVip" style="flex-shrink:0;">Kích hoạt</button>
+            </div>
+          </div>
+
+          <div class="soft-group" id="paymentUpgradeBox" style="font-size:12.5px;">
+            <div style="font-weight:800; margin-bottom:6px;">💎 Nâng cấp VIP Tự Động (VietQR Techcombank):</div>
+            <div class="chip-group" id="vipPkgChips" style="margin-bottom:8px;">
+              <button type="button" class="chip-btn" data-days="7" data-amt="49000">7 ngày · 49k</button>
+              <button type="button" class="chip-btn active" data-days="30" data-amt="99000">30 ngày · 99k</button>
+              <button type="button" class="chip-btn" data-days="90" data-amt="249000">90 ngày · 249k</button>
+              <button type="button" class="chip-btn" data-days="365" data-amt="499000">1 năm · 499k</button>
+            </div>
+            <div id="webOrderStatusBar" style="display:none; text-align:center; font-size:11.5px; margin-bottom:8px; padding:6px 8px; border-radius:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35);"></div>
+            <div style="text-align:center; margin-bottom:8px;">
+              <img id="vietQrImg" alt="VietQR" style="width:190px; max-width:100%; border-radius:12px; background:#fff; padding:6px; border:1px solid var(--border);" />
+            </div>
+            <div id="paymentBankMeta" style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.5;"></div>
+            <div class="grid-2" style="margin-bottom:6px;">
+              <button type="button" class="btn btn-sm" id="btnCopyBankNo">📋 Copy STK</button>
+              <button type="button" class="btn btn-sm btn-accent" id="btnCopyOrderCode">📝 Copy Mã đơn</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-block" id="btnWebRegenCode" style="margin-bottom:8px;">🔄 Tạo mã nội dung CK mới</button>
+
+            <div style="margin-bottom:8px; padding:8px; border-radius:10px; border:1px dashed rgba(245,158,11,0.55); background:rgba(245,158,11,0.06);">
+              <label class="lbl" style="margin-bottom:5px;">📸 Ảnh chụp biên lai CK <span style="color:#ef4444; font-weight:800;">(Bắt buộc)</span></label>
+              <input type="file" id="inpWebVipReceipt" accept="image/*" style="display:none;" />
+              <div class="row" style="gap:6px; align-items:center;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnPickWebReceipt">📷 Chọn ảnh biên lai</button>
+                <span id="lblWebReceiptStatus" style="font-size:11px; color:var(--muted);">Chưa chọn ảnh</span>
+              </div>
+              <div id="webReceiptPreviewWrap" style="display:none; margin-top:6px; text-align:center;">
+                <img id="imgWebReceiptPreview" alt="Biên lai CK" style="max-height:150px; max-width:100%; border-radius:8px; border:1px solid var(--border);" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" class="btn btn-sm btn-success" id="btnWebMarkPaid">✅ Gửi ảnh &amp; Xác nhận CK</button>
+              <a class="btn btn-sm btn-primary" id="btnZaloAdmin" href="https://zalo.me/0366926840" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-danger btn-block" id="btnLogout">🚪 Đăng xuất</button>
+
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--accent);">🔑 Đổi mật khẩu tài khoản</summary>
+          <div style="margin-top:8px;">
+            <input type="password" id="inpOldPass" placeholder="Mật khẩu hiện tại..." style="margin-bottom:6px;" />
+            <input type="password" id="inpNewPass" placeholder="Mật khẩu mới (≥ 6 ký tự)..." style="margin-bottom:6px;" />
+            <input type="password" id="inpNewPass2" placeholder="Nhập lại mật khẩu mới..." style="margin-bottom:8px;" />
+            <button type="button" class="btn btn-sm btn-primary btn-block" id="btnDoChangePass">💾 Lưu mật khẩu mới</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OWNER ADMIN QUẢN LÝ KEY & KHÁCH HÀNG -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal-sheet" style="max-height:90vh;">
+      <div class="modal-head">
+        <span>👑 Owner Admin — Van Linh auto</span>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-sm" id="btnRefreshOwner">🔄</button>
+          <button type="button" class="btn btn-sm" data-close="ownerModal">✕</button>
+        </div>
+      </div>
+
+      <div id="ownerStatsBar" class="grid-3" style="margin-bottom:10px;"></div>
+
+      <div class="soft-group" style="margin-bottom:10px;">
+        <div style="font-weight:800; font-size:13px; margin-bottom:8px;">🎟️ Tạo Mã VIP Nhanh</div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div>
+            <label class="lbl">Số ngày</label>
+            <select id="selOwnerDays">
+              <option value="1">1 ngày</option>
+              <option value="3">3 ngày</option>
+              <option value="7">7 ngày</option>
+              <option value="30" selected>30 ngày</option>
+              <option value="90">90 ngày</option>
+              <option value="365">365 ngày</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl">Số lượng</label>
+            <input type="text" id="inpOwnerCount" value="1" />
+          </div>
+          <div>
+            <label class="lbl">Loại Key</label>
+            <select id="selOwnerKeyType">
+              <option value="paid" selected>💳 Key Mua</option>
+              <option value="event">🎁 Key Event</option>
+              <option value="public">📢 Công cộng</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="inpOwnerNote" class="grow" placeholder="Ghi chú (VD: Khách anh Nam)" />
+          <input type="text" id="inpOwnerCustomCode" class="grow" placeholder="Mã tự đặt (nếu Công cộng)" style="display:none;" />
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-accent" id="btnOwnerGenCode">✨ Tạo Key VIP</button>
+          <button type="button" class="btn btn-sm" id="btnOwnerToggleFreeze">❄️ Đóng băng VIP Mua</button>
+        </div>
+        <div id="ownerNewCodesBox" style="display:none; margin-top:8px; padding:8px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4);"></div>
+      </div>
+
+      <div class="main-tabs" style="grid-template-columns:1fr 1fr 1fr;">
+        <button type="button" class="main-tab active" id="tabOwnerOrders">🧾 Đơn VIP</button>
+        <button type="button" class="main-tab" id="tabOwnerUsers">👥 Khách</button>
+        <button type="button" class="main-tab" id="tabOwnerCodes">🔑 Kho Key</button>
+      </div>
+
+      <div id="ownerOrdersPane">
+        <div id="ownerRevBar" class="grid-3" style="margin-bottom:8px;"></div>
+        <div id="ownerOrdersList" style="max-height:38vh; overflow-y:auto;"></div>
+      </div>
+      <div id="ownerUsersPane" style="display:none;">
+        <input type="text" id="inpOwnerSearch" placeholder="🔍 Tìm tên tài khoản hoặc email..." style="margin-bottom:8px;" />
+        <div id="ownerUsersList" style="max-height:38vh; overflow-y:auto;"></div>
+      </div>
+      <div id="ownerCodesPane" style="display:none;">
+        <div id="ownerCodesList" style="max-height:42vh; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM ẢNH BIÊN LAI CHUYỂN KHOẢN (OWNER) -->
+  <div class="modal-backdrop" id="webReceiptModal">
+    <div class="modal-sheet" style="max-height:90vh;">
+      <div class="modal-head">
+        <span>🖼️ Biên lai chuyển khoản</span>
+        <button type="button" class="btn btn-sm" data-close="webReceiptModal">✕</button>
+      </div>
+      <div id="webReceiptMeta" class="soft-group" style="font-size:12px; margin-bottom:8px;"></div>
+      <div style="text-align:center; margin-bottom:10px;">
+        <img id="imgWebOwnerReceipt" alt="Biên lai" style="max-width:100%; max-height:54vh; border-radius:10px; border:1px solid var(--border);" />
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-success" id="btnWebReceiptApprove">✅ Duyệt cộng VIP</button>
+        <button type="button" class="btn btn-sm" data-close="webReceiptModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHỌN GIỌNG ĐỌC -->
+  <div class="modal-backdrop" id="voiceModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span>🎙️ Kho Giọng Đọc Tiếng Việt</span>
+        <button type="button" class="btn btn-sm" data-close="voiceModal">✕</button>
+      </div>
+      <div id="voiceListContainer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TẢI VIDEO TỪ LINK -->
+  <div class="modal-backdrop" id="dlModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span>🔗 Tải Video Không Logo (TikTok / Douyin / MP4)</span>
+        <button type="button" class="btn btn-sm" data-close="dlModal">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Dán link chia sẻ TikTok, Douyin hoặc link MP4 trực tiếp (giới hạn ≤ 85MB trên bản Web Free):
+      </p>
+      <textarea id="inpDlUrl" rows="3" placeholder="https://v.douyin.com/... hoặc https://vt.tiktok.com/..." style="margin-bottom:10px;"></textarea>
+      <button type="button" class="btn btn-accent btn-block" id="btnStartDownload">⚡ Tải &amp; Nạp Video Ngay</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./vendor/mp4-muxer.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

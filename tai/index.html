@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Tải Van Linh AuTo — 1 Chạm Dịch &amp; Lồng Tiếng Video AI (Android · iPhone · PC)</title>
+<meta name="description" content="Dịch & lồng tiếng video Trung, Anh, Nhật sang tiếng Việt chỉ 1 chạm trên Android, iPhone & Máy tính (Windows/Mac). Auto-Blur xóa chữ gốc, phụ đề Karaoke, đóng khung 9:16, gắn Avatar kênh chuyên nghiệp. Trải nghiệm miễn phí ngay!" />
+<meta property="og:title" content="Van Linh AuTo v7.5.8 — 1 Chạm Dịch & Lồng Tiếng Video AI (Điện Thoại & PC)" />
+<meta property="og:description" content="Trải nghiệm miễn phí trên Android, iPhone & Máy tính (Windows/Mac): Tự động dịch, lồng tiếng đa giọng, Auto-Blur xóa chữ gốc, phụ đề Karaoke, đóng khung 9:16 & tải không logo!" />
+<meta property="og:image" content="https://phamlimh239.github.io/vanlinh-auto-web/icons/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="../icons/logo.png" />
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #060814;
+    --card: rgba(255, 255, 255, 0.055);
+    --border: rgba(255, 255, 255, 0.13);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --violet: #8b5cf6;
+    --pink: #ec4899;
+    --amber: #fbbf24;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden; scroll-behavior: smooth;
+  }
+
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.28), transparent 44%),
+      radial-gradient(circle at 86% 20%, rgba(34, 211, 238, 0.22), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.20), transparent 48%),
+      linear-gradient(180deg, #060814 0%, #090d20 55%, #050712 100%);
+  }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+
+  /* In-app browser tip bar (shown automatically in TikTok / Zalo / FB webview) */
+  .inapp-tip {
+    display: none;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.14));
+    border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fef08a; font-size: 12px; font-weight: 700;
+    text-align: center; padding: 9px 14px; line-height: 1.45;
+  }
+
+  /* Top Sticky Glass Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: rgba(6, 8, 20, 0.74);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 18px; max-width: 980px; margin: 0 auto; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand img {
+    width: 38px; height: 38px; border-radius: 11px;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+  }
+  .brand-name { font-weight: 900; font-size: 16px; letter-spacing: -0.02em; }
+  .brand-tag {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(34, 211, 238, 0.22));
+    border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .top-cta {
+    text-decoration: none; font-weight: 800; font-size: 12.5px; color: #060814;
+    padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    background: linear-gradient(135deg, #22d3ee, #34d399);
+    box-shadow: 0 6px 20px rgba(34, 211, 238, 0.35);
+    transition: transform .18s ease;
+  }
+  .top-cta:active { transform: scale(0.96); }
+
+  /* Hero */
+  .hero {
+    padding: 34px 0 24px;
+    display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px; align-items: center;
+  }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding-top: 22px; text-align: center; }
+  }
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    color: #ddd6fe; font-size: 12px; font-weight: 700; margin-bottom: 14px;
+  }
+  .pill-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 10px var(--green); animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+
+  h1 {
+    margin: 0 0 14px; font-size: clamp(27px, 5vw, 43px);
+    line-height: 1.15; font-weight: 900; letter-spacing: -0.025em;
+  }
+  .grad-text {
+    background: linear-gradient(125deg, #38bdf8 0%, #c084fc 48%, #f472b6 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub {
+    margin: 0 0 22px; color: var(--muted); font-size: 14.5px; line-height: 1.62;
+  }
+
+  .cta-stack { display: flex; flex-wrap: wrap; gap: 11px; }
+  @media (max-width: 780px) { .cta-stack { justify-content: center; } }
+
+  .btn {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 14px 20px; border-radius: 16px; font-weight: 800; font-size: 14.5px;
+    text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.97); }
+  .btn-android {
+    background: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #ec4899 100%);
+    color: #fff; box-shadow: 0 12px 30px rgba(99, 102, 241, 0.42);
+  }
+  .btn-ios {
+    background: rgba(255, 255, 255, 0.085); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(12px);
+  }
+  .btn-ios.is-rec {
+    background: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 55%, #ec4899 100%);
+    border-color: transparent;
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.44);
+  }
+  .btn-share {
+    background: rgba(255, 255, 255, 0.06); color: #cbd5e1;
+    border: 1px solid var(--border); padding: 11px 16px; font-size: 13px; border-radius: 13px;
+  }
+  .rec-tag {
+    position: absolute; top: -10px; right: 10px;
+    font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    background: #fde047; color: #090d1e; box-shadow: 0 4px 12px rgba(253, 224, 71, 0.45);
+    display: none;
+  }
+  .btn.is-rec .rec-tag { display: inline-block; }
+
+  .trust-row {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px;
+    font-size: 12px; color: #cbd5e1; font-weight: 600;
+  }
+  @media (max-width: 780px) { .trust-row { justify-content: center; } }
+  .trust-item { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Quick Download Cards (Android vs PC Studio Pro vs iPhone) */
+  .dl-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 8px;
+  }
+  @media (max-width: 860px) { .dl-grid { grid-template-columns: 1fr; } }
+  .dl-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 20px; backdrop-filter: blur(14px);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .dl-card.highlight {
+    border-color: rgba(34, 211, 238, 0.55);
+    box-shadow: 0 12px 36px rgba(34, 211, 238, 0.14);
+  }
+  .dl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .dl-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .dl-meta {
+    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .dl-steps {
+    margin: 12px 0 16px; padding: 12px 13px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255,255,255,0.08);
+    font-size: 12.5px; color: #cbd5e1; line-height: 1.6;
+  }
+  .dl-steps b { color: #fff; }
+
+  /* Interactive Phone Demo */
+  .phone-stage { display: flex; flex-direction: column; align-items: center; }
+  .demo-switch {
+    display: inline-flex; padding: 4px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    margin-bottom: 14px; gap: 4px;
+  }
+  .demo-tab {
+    border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-weight: 800; font-size: 12px;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all .2s;
+  }
+  .demo-tab.active {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff;
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+  }
+  .phone-frame {
+    width: 274px; height: 486px; border-radius: 36px; padding: 10px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04));
+    box-shadow: 0 24px 65px rgba(0,0,0,0.65), 0 0 45px rgba(139,92,246,0.28);
+  }
+  .phone-screen {
+    width: 100%; height: 100%; border-radius: 27px; overflow: hidden;
+    background: linear-gradient(180deg, #0b1024 0%, #111836 50%, #090d1e 100%);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 14px 12px;
+  }
+  .phone-notch { width: 78px; height: 18px; border-radius: 999px; background: #03050c; margin: 0 auto 6px; }
+  .hook-pill {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #0b0f19; font-weight: 900; font-size: 11.5px; text-align: center;
+    padding: 6px 10px; border-radius: 10px; line-height: 1.25;
+    box-shadow: 0 6px 18px rgba(251, 191, 36, 0.35); transition: all .35s ease;
+  }
+  .video-card {
+    position: relative; border-radius: 16px; overflow: hidden;
+    height: 230px; margin: 8px 0;
+    background: linear-gradient(135deg, #1e1b4b, #312e81 48%, #0f172a);
+    border: 2.5px solid #22d3ee; box-shadow: 0 0 22px rgba(34, 211, 238, 0.38);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 8px; transition: all .35s ease;
+  }
+  .brand-hdr {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    background: rgba(6, 10, 26, 0.72); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+    padding: 3px 9px 3px 3px; font-size: 10px; font-weight: 800; color: #fff; transition: opacity .3s;
+  }
+  .brand-hdr img { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #f472b6; }
+  .avatar-badge { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; align-items: center; transition: opacity .3s; }
+  .avatar-ring {
+    width: 40px; height: 40px; border-radius: 50%; padding: 2px;
+    background: linear-gradient(135deg, #f472b6, #a855f7, #22d3ee);
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.7);
+  }
+  .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+  .avatar-label {
+    margin-top: -6px; font-size: 8.5px; font-weight: 900; color: #fff;
+    background: rgba(15, 23, 42, 0.9); padding: 1px 6px; border-radius: 999px;
+    border: 1px solid rgba(244, 114, 182, 0.6);
+  }
+  .scene-art { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .wave-bars { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+  .wave-bars span {
+    width: 5px; border-radius: 999px;
+    background: linear-gradient(180deg, #22d3ee, #ec4899);
+    animation: eq 0.9s ease-in-out infinite alternate;
+  }
+  .wave-bars span:nth-child(1){height:16px}
+  .wave-bars span:nth-child(2){animation-delay:.15s;height:28px}
+  .wave-bars span:nth-child(3){animation-delay:.3s;height:34px}
+  .wave-bars span:nth-child(4){animation-delay:.45s;height:22px}
+  .wave-bars span:nth-child(5){animation-delay:.2s;height:30px}
+  .wave-bars span:nth-child(6){animation-delay:.35s;height:18px}
+  @keyframes eq { from{transform:scaleY(0.35)} to{transform:scaleY(1)} }
+
+  .orig-sub-strip {
+    text-align: center; font-size: 11px; font-weight: 700; color: #e2e8f0;
+    padding: 5px 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.55);
+    position: relative; overflow: hidden;
+  }
+  .blur-cover {
+    position: absolute; inset: 0; backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    background: rgba(34, 211, 238, 0.16); border: 1px dashed rgba(34, 211, 238, 0.7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9.5px; font-weight: 800; color: #67e8f9; transition: opacity .35s;
+  }
+  .karaoke-sub {
+    text-align: center; font-size: 12.5px; font-weight: 900; line-height: 1.35;
+    padding: 8px; border-radius: 12px; background: rgba(0,0,0,0.58);
+    border: 1px solid rgba(255,255,255,0.12); text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+  }
+  .karaoke-hi { color: #fde047; }
+  .phone-status {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10.5px; font-weight: 800; padding: 7px 10px; border-radius: 12px;
+    background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7;
+  }
+  .phone-screen.is-before .hook-pill { opacity: 0; transform: translateY(-10px); }
+  .phone-screen.is-before .video-card { border-color: rgba(255,255,255,0.14); box-shadow: none; background: linear-gradient(135deg, #1f2937, #111827); }
+  .phone-screen.is-before .brand-hdr,
+  .phone-screen.is-before .avatar-badge,
+  .phone-screen.is-before .blur-cover { opacity: 0; }
+  .phone-screen.is-before .karaoke-sub { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 11px; font-weight: 700; }
+  .phone-screen.is-before .phone-status { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.35); color: #fca5a5; }
+
+  section { padding: 32px 0; }
+  .sec-head { text-align: center; margin-bottom: 22px; }
+  .sec-kicker { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+  h2 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 30px); font-weight: 900; }
+  .sec-sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .f-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 18px; backdrop-filter: blur(12px);
+    transition: transform .2s, border-color .2s;
+  }
+  .f-card:hover { transform: translateY(-3px); border-color: rgba(139, 92, 246, 0.55); }
+  .f-ico {
+    width: 44px; height: 44px; border-radius: 14px; display: flex;
+    align-items: center; justify-content: center; font-size: 21px; margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(34, 211, 238, 0.22));
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .f-title { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; }
+  .f-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
+  .step-card {
+    background: linear-gradient(160deg, rgba(139, 92, 246, 0.14), rgba(34, 211, 238, 0.06));
+    border: 1px solid rgba(167, 139, 250, 0.28); border-radius: 20px; padding: 18px;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 10px; font-weight: 900; font-size: 14px;
+    background: linear-gradient(135deg, #22d3ee, #8b5cf6); color: #fff; margin-bottom: 10px;
+  }
+
+  .cta-box {
+    border-radius: 28px; padding: 30px 22px; text-align: center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.24), transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.24), transparent 55%),
+      rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.45);
+  }
+  .cta-logo { width: 66px; height: 66px; border-radius: 18px; margin-bottom: 14px; box-shadow: 0 0 32px rgba(139, 92, 246, 0.65); }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(52, 211, 153, 0.6);
+    color: #6ee7b7; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 99;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer { text-align: center; padding: 24px 0 36px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Auto-shown only inside TikTok / Zalo / Facebook in-app browser -->
+  <div class="inapp-tip" id="inappTip">
+    💡 Bạn đang mở trong TikTok/Zalo — Nếu bấm Tải APK chưa tự tải, chạm nút <strong>⋯</strong> góc trên phải → chọn <strong>Mở bằng trình duyệt (Chrome / Safari)</strong> nhé!
+  </div>
+
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="../icons/logo.png" alt="Van Linh AuTo" />
+        <div>
+          <div class="brand-name">Van Linh AuTo</div>
+          <span class="brand-tag">DÙNG THỬ MIỄN PHÍ · v7.5.8</span>
+        </div>
+      </a>
+      <div class="top-actions">
+        <a class="top-cta" href="#download">Tải / Mở ngay ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div id="refGiftBanner" style="display:none; margin:12px 0 0; padding:12px 14px; border-radius:16px; background:linear-gradient(135deg, rgba(236,72,153,0.16), rgba(99,102,241,0.16)); border:1px solid rgba(236,72,153,0.4); font-size:13px; line-height:1.5; text-align:center;">
+      <div style="font-weight:800; margin-bottom:4px;">🎁 Bạn nhận được lời mời trải nghiệm đặc biệt!</div>
+      <div>Mã giới thiệu: <strong id="lblTaiRefCode" style="font-family:monospace; letter-spacing:1px; color:#f472b6;"></strong> · Nhập mã này khi đăng ký để mở khóa thêm quà trải nghiệm!</div>
+      <button type="button" id="btnCopyTaiRef" style="margin-top:8px; padding:6px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:rgba(15,23,42,0.55); color:#fff; font-weight:700; font-size:12px; cursor:pointer;">📋 Sao chép mã mời</button>
+    </div>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="pill-badge">
+          <span class="pill-dot"></span>
+          <span>Bản mới nhất v7.5.8 · Android · iPhone · Máy tính (Windows/Mac)</span>
+        </div>
+        <h1>
+          1 Chạm <span class="grad-text">Dịch &amp; Lồng Tiếng</span> Video AI Trên Điện Thoại &amp; PC
+        </h1>
+        <p class="hero-sub">
+          Không cần ngồi gõ phụ đề hàng giờ. Chọn video hoặc dán link Douyin, TikTok, YouTube Shorts, Facebook/Instagram Reels — <strong>Van Linh AuTo</strong> tự dịch mượt, lồng tiếng Việt đa giọng Nam/Nữ, phụ đề Song Ngữ/Karaoke, tự chia Phần 1-2-3, ghép Outro Follow và đóng khung 9:16 chỉ trong vài giây trên cả <strong>Android, iPhone &amp; Máy tính Windows/Mac</strong>!
+        </p>
+        <div class="cta-stack">
+          <a class="btn btn-android" id="heroAndroidBtn" href="https://pcwcjzchqxoogtaoenqw.supabase.co/storage/v1/object/public/releases/Van_Linh_autu_latest.apk">
+            <span class="rec-tag">⭐ PHÙ HỢP MÁY BẠN</span>
+            <span>📱</span> Tải Android Miễn Phí
+          </a>
+          <a class="btn btn-ios" id="heroPcBtn" href="https://phamlimh239.github.io/vanlinh-auto-web/pc/">
+            <span class="rec-tag">⭐ PHÙ HỢP MÁY BẠN</span>
+            <span>💻</span> Mở PC Studio Pro
+          </a>
+          <a class="btn btn-ios" id="heroIosBtn" href="https://phamlimh239.github.io/vanlinh-auto-web/">
+            <span class="rec-tag">⭐ PHÙ HỢP MÁY BẠN</span>
+            <span>🍎</span> Mở Trên iPhone
+          </a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item">✅ Android · iPhone · Windows/Mac</span>
+          <span class="trust-item">⚡ Tự động từ A–Z</span>
+          <span class="trust-item">🎁 Dùng thử miễn phí ngay</span>
+        </div>
+      </div>
+
+      <!-- Interactive Before / After Phone Preview -->
+      <div class="phone-stage">
+        <div class="demo-switch" role="tablist">
+          <button type="button" class="demo-tab" id="btnBefore">Trước (Video gốc)</button>
+          <button type="button" class="demo-tab active" id="btnAfter">✨ Sau 1 chạm AuTo</button>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-screen" id="phoneScreen">
+            <div>
+              <div class="phone-notch"></div>
+              <div class="hook-pill">🔥 BÍ MẬT KHIẾN TRIỆU NGƯỜI BẤT NGỜ!</div>
+            </div>
+
+            <div class="video-card">
+              <div class="brand-hdr">
+                <img src="../icons/logo.png" alt="Avatar" />
+                <span>Kênh Của Bạn</span>
+              </div>
+              <div class="avatar-badge">
+                <div class="avatar-ring">
+                  <img src="../icons/logo.png" alt="Avatar Badge" />
+                </div>
+                <span class="avatar-label">@TenKenh</span>
+              </div>
+
+              <div class="scene-art">
+                <div class="wave-bars">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div style="font-size:10.5px; font-weight:800; color:#c7d2fe;" id="demoVoiceLbl">🎙️ Giọng Việt AI tự nhiên</div>
+              </div>
+
+              <div class="orig-sub-strip">
+                <span>原视频中文字幕 · Chữ gốc</span>
+                <div class="blur-cover">🌫️ Auto-Blur đã che chữ gốc</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="karaoke-sub" id="demoSub">
+                Chỉ cần <span class="karaoke-hi">bấm một chạm</span> là xong cả video!
+              </div>
+              <div class="phone-status" id="demoStatus" style="margin-top:8px;">
+                <span>✅ Sẵn sàng đăng 9:16</span>
+                <span>⚡ 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION (ANDROID & IPHONE WITH MINI GUIDES) -->
+    <section id="download">
+      <div class="sec-head">
+        <span class="sec-kicker">CHỌN THIẾT BỊ CỦA BẠN</span>
+        <h2>Tải Về &amp; Trải Nghiệm Miễn Phí Ngay</h2>
+        <p class="sec-sub">Tự động cập nhật bản mới nhất · Hỗ trợ Điện thoại &amp; Máy tính Windows/Mac · Dùng ngay trong 30 giây.</p>
+      </div>
+
+      <div class="dl-grid">
+        <!-- Android Card -->
+        <div class="dl-card" id="cardAndroid">
+          <div>
+            <div class="dl-head">
+              <div class="dl-title">🤖 Điện Thoại Android</div>
+              <span class="dl-meta">v7.5.8 · 12.8 MB</span>
+            </div>
+            <p class="f-desc">
+              Bản ứng dụng Android đầy đủ nhất: tải video không logo (Douyin/TikTok/YT Shorts/FB/IG), AI dịch văn nói lồng tiếng siêu bắt tai, tách nhạc giữ tiếng ngoại cảnh, phụ đề Song Ngữ &amp; Karaoke, tự chia Phần 1-2-3, ghép Outro Follow, giao diện siêu mượt 60/90/120 FPS.
+            </p>
+            <div class="dl-steps">
+              <b>Cách cài nhanh (30 giây):</b><br/>
+              1. Bấm nút <b>Tải APK Android</b> bên dưới.<br/>
+              2. Mở file <code>Van_Linh_autu_latest.apk</code> vừa tải.<br/>
+              3. Chọn <b>Cho phép cài từ nguồn này</b> → <b>Cài đặt</b> là dùng ngay!
+            </div>
+          </div>
+          <a class="btn btn-android" style="width:100%;" href="https://pcwcjzchqxoogtaoenqw.supabase.co/storage/v1/object/public/releases/Van_Linh_autu_latest.apk">
+            <span>⬇️</span> Tải APK Android (Miễn Phí)
+          </a>
+        </div>
+
+        <!-- PC Windows/Mac Studio Pro Card -->
+        <div class="dl-card" id="cardPc">
+          <div>
+            <div class="dl-head">
+              <div class="dl-title">💻 PC (Windows / Mac)</div>
+              <span class="dl-meta">PC Studio Pro</span>
+            </div>
+            <p class="f-desc">
+              Bản <strong>PC Web Studio tách riêng khỏi iPhone</strong>: giao diện 3 cột kiểu CapCut PC, Timeline ngang kéo-thả chỉnh giây phụ đề, nạp/xuất file <code>.SRT</code>, chạy <strong>Batch hàng loạt tự lưu thẳng vào thư mục</strong>, phím tắt Pro &amp; xuất GPU <strong>1080p / 2K 1440p</strong>!
+            </p>
+            <div class="dl-steps">
+              <b>Dùng như phần mềm Windows / Mac (0đ):</b><br/>
+              1. Mở bằng <b>Chrome / Edge</b> trên máy tính.<br/>
+              2. Bấm nút <b>💻 Cài App PC</b> ở thanh trên để ghim icon ra Desktop.<br/>
+              3. Kéo thả 1 hoặc nhiều video vào là chạy ngay!
+            </div>
+          </div>
+          <a class="btn btn-ios" id="cardPcBtn" style="width:100%;" href="https://phamlimh239.github.io/vanlinh-auto-web/pc/">
+            <span>💻</span> Mở PC Studio Pro (Miễn Phí)
+          </a>
+        </div>
+
+        <!-- iPhone / iPad Card -->
+        <div class="dl-card" id="cardIos">
+          <div>
+            <div class="dl-head">
+              <div class="dl-title">🍎 iPhone / iPad</div>
+              <span class="dl-meta">Web App iOS</span>
+            </div>
+            <p class="f-desc">
+              Tối ưu riêng cho <strong>Safari iPhone / iPad</strong>: giao diện cảm ứng gọn mượt, chế độ tách phần an toàn chống văng RAM cho video dài, xuất MP4 lưu thẳng vào Ảnh iPhone, đầy đủ dịch AI, đa giọng Nam/Nữ, Karaoke &amp; Hậu kỳ CapCut!
+            </p>
+            <div class="dl-steps">
+              <b>Cài ra màn hình chính iPhone (10 giây):</b><br/>
+              1. Mở link bên dưới bằng trình duyệt <b>Safari</b>.<br/>
+              2. Chạm nút <b>Chia sẻ (⬆)</b> ở thanh dưới cùng.<br/>
+              3. Chọn <b>Thêm vào MH chính</b> để dùng full màn hình!
+            </div>
+          </div>
+          <a class="btn btn-ios" id="cardIosBtn" style="width:100%;" href="https://phamlimh239.github.io/vanlinh-auto-web/">
+            <span>🍎</span> Mở Bản iPhone / iPad (Miễn Phí)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-kicker">BỘ CÔNG CỤ TẤT CẢ TRONG MỘT</span>
+        <h2>Mọi Thứ Dân Làm Kênh Cần — Gói Gọn Trong 1 App</h2>
+        <p class="sec-sub">Tối ưu tốc độ &amp; chất lượng để bạn ra video đều đặn mỗi ngày ngay trên điện thoại.</p>
+      </div>
+
+      <div class="grid">
+        <div class="f-card">
+          <div class="f-ico">✨</div>
+          <h3 class="f-title">Dịch AI &amp; Đọc Chữ Trên Hình</h3>
+          <p class="f-desc">Nghe hiểu tiếng Trung, Anh, Nhật cực chuẩn, dịch sang tiếng Việt tự nhiên đúng phong cách Review, Hài hước hay Kể chuyện.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-ico">🎙️</div>
+          <h3 class="f-title">10+ Giọng Đọc Việt Tự Nhiên</h3>
+          <p class="f-desc">Hỗ trợ đa giọng Nam/Nữ tự động theo nhân vật, tốc độ linh hoạt và chèn câu kết kêu gọi Follow tự động.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-ico">🌫️</div>
+          <h3 class="f-title">Auto-Blur &amp; Phụ Đề Karaoke</h3>
+          <p class="f-desc">Kéo tay làm mờ chuẩn vùng chữ gốc, chạy phụ đề chữ Việt sắc nét highlight từng chữ theo nhịp giọng đọc.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-ico">🖼️</div>
+          <h3 class="f-title">Đóng Khung 9:16 &amp; Avatar Kênh</h3>
+          <p class="f-desc">Tự đóng khung dọc 9:16 nền mờ/đen, gắn huy hiệu Avatar tròn phát sáng, khung viền chuyên nghiệp &amp; Tiêu đề Móc Câu.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-ico">🔗</div>
+          <h3 class="f-title">Tải Không Logo &amp; Chạy Hàng Loạt</h3>
+          <p class="f-desc">Dán link Douyin, TikTok, Bilibili tải sạch không dính logo và cho chạy nối tiếp nhiều video tự động.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-ico">🔇</div>
+          <h3 class="f-title">AI Xóa Nhạc Bản Quyền</h3>
+          <p class="f-desc">Tách nhạc nền gốc giữ lại hiệu ứng, chèn kho nhạc không bản quyền tự hạ tiếng êm ái khi có giọng đọc.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 STEPS -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-kicker">CỰC ĐƠN GIẢN CHO NGƯỜI MỚI</span>
+        <h2>3 Bước Có Ngay Video Đăng Kênh</h2>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="f-title">Chọn Video Hoặc Dán Link</h3>
+          <p class="f-desc">Lấy video từ thư viện máy hoặc dán thẳng link Douyin / TikTok không logo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="f-title">Chọn Giọng &amp; Khung Kênh</h3>
+          <p class="f-desc">Lưu sẵn Preset kênh 1 lần duy nhất (Avatar, khung viền, font chữ, giọng đọc yêu thích).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="f-title">Bấm 1 Chạm &amp; Xuất Video</h3>
+          <p class="f-desc">App tự dịch, lồng tiếng, chèn phụ đề &amp; xuất video nét căng sẵn sàng đăng ngay!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA + SHARE -->
+    <section>
+      <div class="cta-box">
+        <img class="cta-logo" src="../icons/logo.png" alt="Van Linh AuTo" />
+        <h2 style="margin-bottom:10px;">Bắt Đầu Làm Video Nhanh Hơn Gấp 10 Lần!</h2>
+        <p class="sec-sub" style="max-width:520px; margin:0 auto 20px;">
+          Trải nghiệm miễn phí <strong>Van Linh AuTo</strong> ngay hôm nay trên chiếc điện thoại bạn đang cầm trên tay.
+        </p>
+        <div class="cta-stack" style="justify-content:center;">
+          <a class="btn btn-android" href="https://pcwcjzchqxoogtaoenqw.supabase.co/storage/v1/object/public/releases/Van_Linh_autu_latest.apk">
+            <span>⬇️</span> Tải Bản Android
+          </a>
+          <a class="btn btn-ios" href="https://phamlimh239.github.io/vanlinh-auto-web/pc/">
+            <span>💻</span> Mở PC Studio Pro
+          </a>
+          <a class="btn btn-ios" href="https://phamlimh239.github.io/vanlinh-auto-web/">
+            <span>🍎</span> Mở Bản iPhone
+          </a>
+          <button type="button" class="btn btn-share" id="btnShareLink">
+            <span>🔗</span> Copy Link Chia Sẻ
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Van Linh AuTo · Công cụ dịch &amp; lồng tiếng video AI trên Android, iPhone &amp; Máy tính (Windows/Mac)
+  </footer>
+
+  <div class="toast" id="toast">✅ Đã sao chép link trang tải!</div>
+
+<script>
+  // Interactive Before / After Preview
+  const scr = document.getElementById('phoneScreen');
+  const btnB = document.getElementById('btnBefore');
+  const btnA = document.getElementById('btnAfter');
+  const sub = document.getElementById('demoSub');
+  const st = document.getElementById('demoStatus');
+  const vLbl = document.getElementById('demoVoiceLbl');
+
+  function setMode(before) {
+    scr.classList.toggle('is-before', before);
+    btnB.classList.toggle('active', before);
+    btnA.classList.toggle('active', !before);
+    if (before) {
+      sub.innerHTML = '❌ Chưa dịch · Chữ gốc che mất màn hình';
+      st.innerHTML = '<span>⏳ Gõ tay mất 45 phút</span><span>Chưa xong</span>';
+      vLbl.textContent = '🔇 Tiếng nước ngoài khó hiểu';
+    } else {
+      sub.innerHTML = 'Chỉ cần <span class="karaoke-hi">bấm một chạm</span> là xong cả video!';
+      st.innerHTML = '<span>✅ Sẵn sàng đăng 9:16</span><span>⚡ 100%</span>';
+      vLbl.textContent = '🎙️ Giọng Việt AI tự nhiên';
+    }
+  }
+  btnB.onclick = () => setMode(true);
+  btnA.onclick = () => setMode(false);
+
+  // Auto-detect Android vs iPhone & In-App Browser (TikTok / Zalo / FB)
+  const ua = navigator.userAgent || '';
+  const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const isInApp = /TikTok|BytedanceWebview|musical_ly|Zalo|FBAN|FBAV|Instagram|Line/i.test(ua);
+
+  if (isInApp) {
+    document.getElementById('inappTip').style.display = 'block';
+  }
+  if (isAndroid) {
+    document.getElementById('heroAndroidBtn').classList.add('is-rec');
+    document.getElementById('cardAndroid').classList.add('highlight');
+  } else if (isIos) {
+    document.getElementById('heroIosBtn').classList.add('is-rec');
+    document.getElementById('cardIos').classList.add('highlight');
+    document.getElementById('cardIosBtn').classList.add('is-rec');
+  } else {
+    // Desktop Windows / Mac highlights the dedicated PC Studio Pro (/pc/)
+    document.getElementById('heroPcBtn').classList.add('is-rec');
+    document.getElementById('cardPc').classList.add('highlight');
+    document.getElementById('cardPcBtn').classList.add('is-rec');
+  }
+
+  // Copy / Share link button
+  const toastEl = document.getElementById('toast');
+  let toastT = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 2500);
+  }
+  // Auto-detect ?ref=CODE referral code & forward to iPhone Web App link
+  (function handleReferralParam() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const ref = (sp.get('ref') || '').trim().toUpperCase();
+      if (ref && /^[A-Z0-9]{4,16}$/.test(ref)) {
+        const banner = document.getElementById('refGiftBanner');
+        const lbl = document.getElementById('lblTaiRefCode');
+        if (banner && lbl) {
+          lbl.textContent = ref;
+          banner.style.display = 'block';
+        }
+        const iosUrl = `https://phamlimh239.github.io/vanlinh-auto-web/?ref=${encodeURIComponent(ref)}`;
+        const pcUrl = `https://phamlimh239.github.io/vanlinh-auto-web/pc/?ref=${encodeURIComponent(ref)}`;
+        ['heroIosBtn', 'cardIosBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('href', iosUrl);
+        });
+        ['heroPcBtn', 'cardPcBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('href', pcUrl);
+        });
+        const cp = document.getElementById('btnCopyTaiRef');
+        if (cp) {
+          cp.onclick = async () => {
+            try { await navigator.clipboard.writeText(ref); } catch {}
+            showToast('✅ Đã sao chép mã mời: ' + ref);
+          };
+        }
+      }
+    } catch {}
+  })();
+
+  document.getElementById('btnShareLink').onclick = async () => {
+    const shareUrl = 'https://phamlimh239.github.io/vanlinh-auto-web/tai/';
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: 'Van Linh AuTo — 1 Chạm Dịch & Lồng Tiếng Video AI',
+          text: 'Dịch & lồng tiếng video Trung/Anh/Nhật chỉ 1 chạm trên Android & iPhone, dùng thử miễn phí:',
+          url: shareUrl
+        });
+        return;
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      showToast('✅ Đã sao chép link trang tải!');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      showToast('✅ Đã sao chép link trang tải!');
+    }
+  };
+</script>
+</body>
+</html>

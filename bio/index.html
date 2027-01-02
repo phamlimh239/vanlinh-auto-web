@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060714" />
+  <title>Van Linh AuTo — Link Bio Chính Thức</title>
+  <meta name="description" content="Van Linh AuTo v7.5.8 — 1 chạm Dịch & Lồng tiếng Video AI trên Android, iPhone & Máy tính (Windows/Mac). Dùng thử miễn phí ngay!" />
+  <meta property="og:title" content="Van Linh AuTo v7.5.8 — 1 Chạm Dịch & Lồng Tiếng Video AI (Điện Thoại & PC)" />
+  <meta property="og:description" content="Dùng miễn phí bản mới nhất v7.5.8 cho Android, iPhone & PC Windows/Mac. Hỗ trợ Douyin, TikTok, YouTube Shorts, FB/IG Reels." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="../icons/logo.png" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060714;
+      --glass: rgba(20, 22, 46, 0.56);
+      --glass-strong: rgba(26, 28, 58, 0.74);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-hi: rgba(236, 72, 153, 0.52);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pink: #ff4fd8;
+      --purple: #8b5cf6;
+      --cyan: #38bdf8;
+      --green: #34d399;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Luxury Neon Orbs */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -80px;
+      background: radial-gradient(circle, #ff4fd8 0%, #8b5cf6 55%, transparent 75%);
+      animation: floatA 12s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 360px; height: 360px;
+      bottom: -110px; right: -100px;
+      background: radial-gradient(circle, #38bdf8 0%, #6366f1 55%, transparent 75%);
+      animation: floatB 14s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 240px; height: 240px;
+      top: 42%; left: 55%;
+      background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+      opacity: 0.25;
+      animation: floatA 16s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes floatA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(28px, 34px, 0) scale(1.08); }
+    }
+    @keyframes floatB {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-32px, -26px, 0) scale(1.1); }
+    }
+
+    /* Subtle noise / grid sheen */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 80%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top) + 18px) 18px max(40px, env(safe-area-inset-bottom) + 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn:hover { border-color: var(--border-hi); }
+
+    /* In-app browser warning */
+    .inapp-bar {
+      display: none;
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Referral gift banner */
+    .ref-banner {
+      display: none;
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 79, 216, 0.18), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(255, 79, 216, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .ref-code-pill {
+      display: inline-block;
+      margin: 4px 4px 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(6, 7, 20, 0.65);
+      border: 1px solid rgba(255, 79, 216, 0.5);
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #f9a8d4;
+      cursor: pointer;
+    }
+
+    /* Profile Header */
+    .avatar-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin-bottom: 14px;
+    }
+    .avatar-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ff4fd8, #8b5cf6, #38bdf8, #ff4fd8);
+      animation: spinRing 6s linear infinite;
+      box-shadow: 0 0 28px rgba(255, 79, 216, 0.45), 0 0 54px rgba(139, 92, 246, 0.28);
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--bg);
+      z-index: 1;
+    }
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .verified-badge {
+      position: absolute;
+      right: 1px;
+      bottom: 2px;
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border: 2.5px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 10%, #f5d0fe 55%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+    }
+    .profile-handle {
+      margin: 4px 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+    }
+    .profile-bio {
+      margin: 0 0 14px;
+      max-width: 380px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .mini-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Link Cards Stack */
+    .links-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Hero Primary Card */
+    .hero-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 16px;
+      border-radius: 22px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(255, 79, 216, 0.32) 0%, rgba(139, 92, 246, 0.34) 55%, rgba(56, 189, 248, 0.28) 100%);
+      border: 1.5px solid rgba(255, 130, 230, 0.58);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 36px rgba(139, 92, 246, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .hero-link::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -120%;
+      width: 65%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-22deg);
+      animation: sheen 3.8s ease-in-out infinite;
+    }
+    @keyframes sheen {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+    .hero-link:active { transform: scale(0.975); }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .link-card:hover {
+      border-color: var(--border-hi);
+      background: var(--glass-strong);
+    }
+    .link-card:active { transform: scale(0.98); }
+    .link-card.is-rec {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .card-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .ico-hero {
+      background: linear-gradient(135deg, #ff4fd8, #8b5cf6);
+      box-shadow: 0 6px 18px rgba(255, 79, 216, 0.45);
+    }
+    .ico-android {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(5, 150, 105, 0.42));
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    .ico-ios {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(99, 102, 241, 0.4));
+      border-color: rgba(125, 211, 252, 0.42);
+    }
+    .ico-zalo {
+      background: linear-gradient(135deg, rgba(0, 104, 255, 0.38), rgba(56, 189, 248, 0.42));
+      border-color: rgba(96, 165, 250, 0.55);
+      box-shadow: 0 6px 16px rgba(0, 104, 255, 0.28);
+    }
+    .ico-feat {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.35));
+      border-color: rgba(244, 114, 182, 0.38);
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .card-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      opacity: 0.88;
+    }
+    .pill-hot {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #0f172a;
+    }
+    .pill-match {
+      display: none;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
+    .link-card.is-rec .pill-match { display: inline-block; }
+
+    .chev {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Expandable Feature Showcase */
+    .feat-panel {
+      width: 100%;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+    .feat-panel summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 15px;
+      cursor: pointer;
+    }
+    .feat-panel summary::-webkit-details-marker { display: none; }
+    .feat-list {
+      padding: 0 16px 15px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 12px;
+    }
+    .feat-item {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .feat-item b { color: #f5d0fe; }
+
+    /* Footer */
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom) + 12px);
+      transform: translate(-50%, 18px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 79, 216, 0.55);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 99;
+      white-space: nowrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span>Van Linh AuTo · v7.5.8</span>
+      </div>
+      <button type="button" class="icon-btn" id="btnShareBio" title="Chia sẻ Link Bio" aria-label="Chia sẻ Link Bio">📤</button>
+    </div>
+
+    <!-- In-App Browser Notice (TikTok / Zalo / FB) -->
+    <div class="inapp-bar" id="inappBar">
+      💡 Nếu đang mở trong <strong>TikTok / Zalo</strong>, hãy bấm dấu <strong>•••</strong> góc trên → <strong>Mở bằng trình duyệt</strong> để tải mượt nhất!
+    </div>
+
+    <!-- Referral Gift Notice (auto-shown if ?ref=CODE) -->
+    <div class="ref-banner" id="refBanner">
+      <div style="font-weight:800;">🎁 Bạn nhận được mã mời trải nghiệm!</div>
+      <div>Nhập mã <span class="ref-code-pill" id="refCodePill" title="Bấm để sao chép"></span> khi đăng ký để nhận thêm quà trải nghiệm!</div>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        <img src="../icons/logo.png" alt="Van Linh AuTo" />
+      </div>
+      <span class="verified-badge" title="Trang chính thức">✓</span>
+    </div>
+
+    <h1 class="profile-name">Van Linh AuTo</h1>
+    <div class="profile-handle">@vanlinhauto · Official Studio</div>
+    <p class="profile-bio">
+      1 chạm <strong>Dịch &amp; Lồng Tiếng Video AI</strong> trên Điện thoại &amp; Máy tính (Windows/Mac) — tự tách nhạc, che chữ gốc, phụ đề Song Ngữ/Karaoke &amp; đóng khung 9:16 siêu tốc!
+    </p>
+
+    <div class="tags-row">
+      <span class="mini-tag">⚡ Tự động từ A–Z</span>
+      <span class="mini-tag">🤖 Android · 🍎 iPhone · 💻 PC</span>
+      <span class="mini-tag">🎁 Dùng thử miễn phí</span>
+    </div>
+
+    <!-- Main Links Stack -->
+    <section class="links-stack">
+      <!-- Featured Primary CTA -> /tai/ -->
+      <a class="hero-link" id="linkMainTai" href="https://phamlimh239.github.io/vanlinh-auto-web/tai/">
+        <div class="card-ico ico-hero">🚀</div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Tải App Van Linh AuTo (Android · iPhone · PC)</span>
+            <span class="pill-hot">MỚI v7.5.8</span>
+          </div>
+          <div class="card-sub">Xem hướng dẫn cài 30 giây, bản Demo trước/sau &amp; dùng miễn phí</div>
+        </div>
+        <span class="chev">›</span>
+      </a>
+
+      <!-- Zalo Support & Community Group -->
+      <a class="link-card" id="linkZaloGroup" href="https://zalo.me/g/xqi9c8hingekjja1j2pj" target="_blank" rel="noopener">
+        <div class="card-ico ico-zalo">💬</div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Tham Gia Nhóm Zalo Hỗ Trợ &amp; Cập Nhật</span>
+          </div>
+          <div class="card-sub">Hướng dẫn sử dụng, nhận bản cập nhật mới nhất &amp; hỗ trợ 1-1</div>
+        </div>
+        <span class="chev">›</span>
+      </a>
+
+      <!-- Direct Android APK -->
+      <a class="link-card" id="linkAndroid" href="https://pcwcjzchqxoogtaoenqw.supabase.co/storage/v1/object/public/releases/Van_Linh_autu_latest.apk">
+        <div class="card-ico ico-android">🤖</div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Tải Nhanh Android (APK)</span>
+            <span class="pill-match">⭐ MÁY BẠN</span>
+          </div>
+          <div class="card-sub">Bản đầy đủ v7.5.8 · 12.8 MB · Tự động cập nhật 1 chạm</div>
+        </div>
+        <span class="chev">›</span>
+      </a>
+
+      <!-- Direct PC & iPhone Web Studio -->
+      <a class="link-card" id="linkIos" href="https://phamlimh239.github.io/vanlinh-auto-web/">
+        <div class="card-ico ico-ios">💻</div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Mở Ngay Trên PC (Windows/Mac) &amp; iPhone</span>
+            <span class="pill-match">⭐ MÁY BẠN</span>
+          </div>
+          <div class="card-sub">Giao diện PC 2 cột, kéo-thả video, cài icon Desktop · Không cần .exe</div>
+        </div>
+        <span class="chev">›</span>
+      </a>
+
+      <!-- Collapsible Highlights Card -->
+      <details class="feat-panel">
+        <summary>
+          <div class="card-ico ico-feat">✨</div>
+          <div class="card-body">
+            <div class="card-title">Có gì hot trong Van Linh AuTo v7.5.8?</div>
+            <div class="card-sub">Bấm để xem nhanh 7 tính năng dân làm kênh mê nhất</div>
+          </div>
+          <span class="chev">▾</span>
+        </summary>
+        <div class="feat-list">
+          <div class="feat-item"><b>🗣️ AI Dịch Văn Nói Lồng Tiếng Bắt Tai (Mới):</b> Diễn đạt gãy gọn, giàu cảm xúc chuẩn TikTok/Douyin cho mọi thể loại Trung/Anh/Nhật/Hàn, Review phim, Cổ trang, Tổng tài.</div>
+          <div class="feat-item"><b>🔗 Tải video không logo đa nền tảng:</b> Douyin, TikTok, YouTube Shorts, Facebook Reels, Instagram Reels, Bilibili, Kuaishou...</div>
+          <div class="feat-item"><b>🎙️ Lồng tiếng Việt AI đa giọng Nam/Nữ:</b> Đồng bộ chuẩn khẩu hình + AI tách nhạc bản quyền giữ tiếng ngoại cảnh sạch bong.</div>
+          <div class="feat-item"><b>🌐 Phụ đề Karaoke &amp; Song Ngữ:</b> Tự bật sáng từng từ đang nói, kèm dòng chữ gốc Trung/Anh/Nhật siêu nét.</div>
+          <div class="feat-item"><b>✂️ Tự động Chia Phần (Phần 1, 2, 3...):</b> Tách clip dài 60s/90s/120s kèm nhãn phần tự nhảy, không giảm chất lượng.</div>
+          <div class="feat-item"><b>🎬 Branding Kênh &amp; Outro Follow:</b> Đóng khung 9:16, Avatar tròn phát sáng, Hook Title &amp; tự ghép Outro cuối video.</div>
+          <div class="feat-item"><b>⚡ Giao diện Liquid Glass 60/90/120 FPS &amp; Sửa từng câu:</b> Vuốt siêu mượt trong Cài đặt, chỉnh lại từng dòng phụ đề và xuất lại tức thì.</div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <div>Van Linh AuTo · Công cụ Dịch &amp; Lồng Tiếng Video AI trên Điện Thoại &amp; Máy Tính</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">✅ Đã sao chép link Bio!</div>
+
+  <script>
+    const ua = navigator.userAgent || '';
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isInApp = /TikTok|BytedanceWebview|musical_ly|Zalo|FBAN|FBAV|Instagram|Line/i.test(ua);
+
+    if (isInApp) {
+      document.getElementById('inappBar').style.display = 'block';
+    }
+    if (isAndroid) {
+      document.getElementById('linkAndroid').classList.add('is-rec');
+    } else {
+      document.getElementById('linkIos').classList.add('is-rec');
+    }
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    async function copySafe(text, msg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(msg);
+      }
+    }
+
+    // Forward ?ref=CODE cleanly to /tai/ and iPhone Web App
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const ref = (sp.get('ref') || '').trim().toUpperCase();
+      if (ref && /^[A-Z0-9]{4,16}$/.test(ref)) {
+        document.getElementById('refBanner').style.display = 'block';
+        const pill = document.getElementById('refCodePill');
+        pill.textContent = ref;
+        pill.onclick = () => copySafe(ref, '📋 Đã sao chép mã mời: ' + ref);
+        document.getElementById('linkMainTai').setAttribute('href', `https://phamlimh239.github.io/vanlinh-auto-web/tai/?ref=${encodeURIComponent(ref)}`);
+        document.getElementById('linkIos').setAttribute('href', `https://phamlimh239.github.io/vanlinh-auto-web/?ref=${encodeURIComponent(ref)}`);
+      }
+    } catch {}
+
+    document.getElementById('btnShareBio').onclick = async () => {
+      const shareUrl = window.location.href.split('#')[0];
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: 'Van Linh AuTo — 1 Chạm Dịch & Lồng Tiếng Video AI',
+            text: 'Tải app Van Linh AuTo v7.5.8 miễn phí cho Android, iPhone & PC:',
+            url: shareUrl
+          });
+          return;
+        }
+      } catch {}
+      copySafe(shareUrl, '✅ Đã sao chép Link Bio!');
+    };
+  </script>
+</body>
+</html>
